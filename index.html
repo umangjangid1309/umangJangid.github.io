@@ -1,0 +1,71 @@
+let videoPlayed = false;
+
+function showMessage(response) {
+
+  const noButton = document.getElementById("no-button");
+  const image = document.getElementsByClassName("image")[0];
+  const question = document.getElementById("question");
+  const name = document.getElementById("name");
+
+  function moveNoButton() {
+    const maxWidth = window.innerWidth - noButton.offsetWidth;
+    const maxHeight = window.innerHeight - noButton.offsetHeight;
+
+    const x = Math.floor(Math.random() * maxWidth);
+    const y = Math.floor(Math.random() * maxHeight);
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+  }
+
+  if (response === "No") {
+    noButton.style.position = "absolute";
+    noButton.style.zIndex = "100";
+
+    image.src = "images/gun.gif";
+    question.textContent = "Choose wisely";
+    name.style.display = "none";
+
+    moveNoButton();
+
+    noButton.onmouseover = () => {
+      if (!videoPlayed) {
+        const video = document.createElement("video");
+        video.src = "Maroon 5 - Sugar.mp4#t=42";
+        video.autoplay = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.style.position = "fixed";
+        video.style.top = "40%";
+        video.style.left = "50%";
+        video.style.transform = "translate(-50%, -50%)";
+        video.style.width = "700px";
+
+        document.body.appendChild(video);
+        videoPlayed = true;
+      }
+
+      moveNoButton();
+    };
+  }
+
+  if (response === "Yes") {
+    name.remove();
+    noButton.remove();
+
+    const video = document.querySelector("video");
+    if (video) {
+      video.pause();
+      video.remove();
+    }
+
+    const audio = document.createElement("audio");
+    audio.src = "Minions Cheering.mp4";
+    audio.play().catch(() => {});
+
+    question.textContent = "See you on the 14th my princess";
+    image.src = "images/dance.gif";
+
+    document.getElementById("yesButton").remove();
+  }
+}
